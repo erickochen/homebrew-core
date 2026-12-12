@@ -4,6 +4,7 @@ class Esbmc < Formula
   url "https://github.com/esbmc/esbmc/archive/refs/tags/v9.0.1.tar.gz"
   sha256 "c74313650e5a7c127900b4bed7cd6f9de3f1a5370016f0beed2deab3037d73bd"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/esbmc/esbmc.git", branch: "master"
 
   livecheck do
@@ -28,7 +29,6 @@ class Esbmc < Formula
   depends_on "bitwuzla"
   depends_on "boost"
   depends_on "fmt"
-  depends_on "gmp"
   depends_on "llvm@22"
   depends_on "python@3.15"
   depends_on "yaml-cpp"
@@ -68,6 +68,8 @@ class Esbmc < Formula
     ]
     args << "-DC2GOTO_SYSROOT=#{MacOS.sdk_path}" if OS.mac?
     args << "-DENABLE_BUNDLE_LIBC_32BIT=OFF" if OS.linux?
+    # Reduce overlinking to gmp, xz and zstd
+    args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
