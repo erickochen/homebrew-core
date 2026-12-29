@@ -1,8 +1,8 @@
 class Gfold < Formula
   desc "Help keep track of your Git repositories, written in Rust"
   homepage "https://github.com/nickgerace/gfold"
-  url "https://github.com/nickgerace/gfold/archive/refs/tags/2026.9.0.tar.gz"
-  sha256 "d5bc582d8cd9c2f05097f6e7669f166ded64a0108373e75bbd864e3f6e63997b"
+  url "https://github.com/nickgerace/gfold/archive/refs/tags/2026.12.1.tar.gz"
+  sha256 "77dfa643499725595802e758ca36541e4f5ca2d63966926b3c70e62705ca8cdb"
   license "Apache-2.0"
   head "https://github.com/nickgerace/gfold.git", branch: "main"
 
